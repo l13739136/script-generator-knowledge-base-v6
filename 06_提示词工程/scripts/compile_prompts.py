@@ -176,8 +176,11 @@ def lint(data: dict) -> list:
         if beats > limit:
             problems.append(f"{where}: {dur}s 内写了 {beats} 个动作节拍，上限约 {limit}，会被压成摘要")
 
-        if dur and dur > 15 and sh.get("model", "").startswith("Seedance"):
+        model = sh.get("model", "") or ""
+        if dur and dur > 15 and model.startswith("Seedance") and "2.5" not in model:
             problems.append(f"{where}: Seedance 2.0 单条上限 15s，当前 {dur}s")
+        if dur and dur > 30:
+            problems.append(f"{where}: 单段 {dur}s 超过 Seedance 2.5 单次上限 30s")
 
         for d in sh.get("dialogue", []) or []:
             sp = d.get("speaker")
@@ -313,6 +316,52 @@ def to_seedance(data: dict, sh: dict) -> str:
     return "\n".join(lines)
 
 
+def to_seedance25(data: dict, sh: dict) -> str:
+    """Seedance 2.5 官方四段式：素材绑定 → 一句话 → 时间线 → 全片一致性。"""
+    chars, scenes = data["characters"], data["scenes"]
+    out = []
+    head = _ref_text(sh, "seedance")
+    if head:
+        out.append(head + "。")
+    names = "、".join(chars[c]["name"] for c in sh.get("characters", []) or []) or "主体"
+    place = scenes.get(sh["scene"], {}).get("name", sh["scene"])
+    summary = (
+        f"一句话：{names}在{place}，{sh['action']}；"
+        f"{data['style_anchor']}，镜头{sh['movement']}。"
+    )
+    out.append(summary)
+
+    def seg(t0: float, t1: float, action: str, size: str = "") -> str:
+        visuals = f"{size}，" if size else ""
+        return f"{int(round(t0))}-{int(round(t1))} 秒：{visuals}{action}"
+
+    beats = sh.get("beats") or []
+    if len(beats) >= 2:
+        for i, b in enumerate(beats):
+            t0 = b["t"]
+            t1 = beats[i + 1]["t"] if i + 1 < len(beats) else sh["duration"]
+            out.append(seg(t0, t1, b["change"], b.get("shot_size", "")))
+    else:
+        out.append(seg(0, sh["duration"], sh["action"], sh["shot_size"]))
+
+    out.append(
+        f"全片保持：机位、光线与色温不变，{_p(_scene_text(sh, scenes))}{data['style_anchor']}。"
+    )
+    audio = []
+    for name, line, off in _dialogue_pairs(sh, chars):
+        audio.append(f"{name}{'（画外音）' if off else ''}说：{line}")
+    if sh.get("ambient"):
+        audio.append(f"环境声：{sh['ambient']}")
+    if sh.get("sfx"):
+        audio.append(f"音效：{sh['sfx']}")
+    audio.append("只保留上述人声与环境声，不生成 music、BGM、score、instrumental、melody、ambient pad")
+    out.append("音频：" + "；".join(audio) + "。")
+    if _must_hit_text(sh):
+        out.append(_must_hit_text(sh))
+    out.append(f"约束：{_neg_text(sh, chars)}。")
+    return "\n".join(out)
+
+
 def to_kling(data: dict, sh: dict) -> str:
     chars, scenes = data["characters"], data["scenes"]
     out = []
@@ -395,6 +444,7 @@ def to_sora(data: dict, sh: dict) -> str:
 
 DISPATCH = {
     "seedance": to_seedance,
+    "seedance25": to_seedance25,
     "kling": to_kling,
     "h3": to_h3,
     "veo": to_veo,
