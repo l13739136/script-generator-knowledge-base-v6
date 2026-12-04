@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/l13739136/script-generator-knowledge-base-v6/schemas/series.schema.json",
+  "title": "短剧全剧主档",
+  "description": "series.json 的结构定义。字段说明见 03_工程化/01_剧本数据结构与文件契约.md",
+  "type": "object",
+  "required": ["schema_version", "project", "format", "compliance", "business", "characters", "episodes"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+$" },
+    "project": {
+      "type": "object",
+      "required": ["id", "title", "logline"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z0-9]{2,8}$" },
+        "title": { "type": "string", "minLength": 1 },
+        "logline": { "type": "string", "minLength": 10, "maxLength": 120 },
+        "genre": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "target_audience": { "type": "string" }
+      }
+    },
+    "format": {
+      "type": "object",
+      "required": ["orientation", "episode_count", "target_duration_sec"],
+      "additionalProperties": false,
+      "properties": {
+        "orientation": { "enum": ["vertical", "horizontal"] },
+        "episode_count": { "type": "integer", "minimum": 1, "maximum": 200 },
+        "target_duration_sec": { "type": "integer", "minimum": 30, "maximum": 1200 }
+      }
+    },
+    "compliance": {
+      "type": "object",
+      "required": ["invest_cny", "ai_generated", "special_subject", "regions"],
+      "additionalProperties": false,
+      "properties": {
+        "invest_cny": { "type": "integer", "minimum": 0 },
+        "ai_generated": { "type": "boolean" },
+        "special_subject": { "type": "boolean" },
+        "regions": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "class": {
+          "enum": ["I", "II", "III"],
+          "description": "由 invest_cny、ai_generated、special_subject 推导，不得手填"
+        },
+        "license_no": { "type": ["string", "null"] },
+        "ai_label_required": { "type": "boolean" }
+      }
+    },
+    "business": {
+      "type": "object",
+      "required": ["model", "platform"],
+      "additionalProperties": false,
+      "properties": {
+        "model": { "enum": ["IAP", "IAA", "hybrid"] },
+        "platform": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "paywall_episodes": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 },
+          "description": "付费卡点集号，须递增"
+        },
+        "free_episode_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "question": { "type": "string", "description": "主题问题，一句话" },
+        "argument": { "type": "string", "description": "作品最终给出的回答" },
+        "counter_argument": { "type": "string", "description": "反派/反方立场，必须同样成立" }
+      }
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "role", "want", "need", "flaw", "voice"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^CHAR-\\d{3}$" },
+          "name": { "type": "string" },
+          "role": { "enum": ["protagonist", "antagonist", "ally", "foil", "mentor", "ensemble"] },
+          "age_range": { "type": "string" },
+          "want": { "type": "string", "description": "外在目标" },
+          "need": { "type": "string", "description": "内在需求" },
+          "flaw": { "type": "string", "description": "导致冲突的缺陷" },
+          "voice": {
+            "type": "object",
+            "required": ["register"],
+            "additionalProperties": false,
+            "properties": {
+              "register": { "type": "string" },
+              "forbidden": { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "visual_signature": { "type": "string" },
+          "arc": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["ep", "state"],
+              "additionalProperties": false,
+              "properties": {
+                "ep": { "type": "integer", "minimum": 1 },
+                "state": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "type"],
+        "additionalProperties": false,
+        "properties": {
+          "from": { "type": "string", "pattern": "^CHAR-\\d{3}$" },
+          "to": { "type": "string", "pattern": "^CHAR-\\d{3}$" },
+          "type": { "type": "string" },
+          "tension": { "type": "string" }
+        }
+      }
+    },
+    "foreshadowing": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "plant", "payoff", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^FS-\\d{3}$" },
+          "plant": {
+            "type": "object",
+            "required": ["ep", "how"],
+            "additionalProperties": false,
+            "properties": {
+              "ep": { "type": "integer" },
+              "scene": { "type": "string" },
+              "how": { "type": "string" }
+            }
+          },
+          "payoff": {
+            "type": "object",
+            "required": ["ep", "how"],
+            "additionalProperties": false,
+            "properties": {
+              "ep": { "type": "integer" },
+              "scene": { "type": "string" },
+              "how": { "type": "string" }
+            }
+          },
+          "status": { "enum": ["planned", "planted", "paid", "dropped"] }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "duration_sec", "hook", "end_cliff", "scenes"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^EP\\d{2,3}$" },
+          "duration_sec": { "type": "integer", "minimum": 30 },
+          "hook": {
+            "type": "object",
+            "required": ["type", "at_sec", "desc"],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "enum": ["visual_crisis", "shocking_line", "emotion_spike", "question", "action_in_progress"]
+              },
+              "at_sec": { "type": "integer", "minimum": 0, "maximum": 15 },
+              "desc": { "type": "string" }
+            }
+          },
+          "end_cliff": {
+            "type": "object",
+            "required": ["type", "desc"],
+            "additionalProperties": false,
+            "properties": {
+              "type": { "enum": ["unfinished_action", "unrevealed_info", "relation_flip"] },
+              "desc": { "type": "string" }
+            }
+          },
+          "new_info": { "type": "array", "items": { "type": "string" } },
+          "payoffs": { "type": "array", "items": { "type": "string" } },
+          "is_paywall": { "type": "boolean" },
+          "scenes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "time", "place", "characters", "purpose", "conflict", "turn", "duration_sec"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "pattern": "^EP\\d{2,3}-SC\\d{2}$" },
+                "time": { "type": "string" },
+                "place": { "type": "string", "pattern": "^SCENE-\\d{3}$" },
+                "characters": {
+                  "type": "array",
+                  "items": { "type": "string", "pattern": "^CHAR-\\d{3}$" },
+                  "minItems": 1
+                },
+                "costume_state": {
+                  "type": "object",
+                  "additionalProperties": { "type": "string", "pattern": "^COST-\\d{3}-[a-z]$" }
+                },
+                "props": { "type": "array", "items": { "type": "string", "pattern": "^PROP-\\d{3}$" } },
+                "purpose": { "type": "string", "minLength": 4 },
+                "conflict": { "type": "string", "minLength": 4 },
+                "turn": { "type": "string", "minLength": 4 },
+                "duration_sec": { "type": "integer", "minimum": 5 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "created_at": { "type": "string" },
+        "updated_at": { "type": "string" },
+        "version": { "type": "string" }
+      }
+    }
+  }
+}

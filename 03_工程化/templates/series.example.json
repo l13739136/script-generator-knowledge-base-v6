@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "id": "QNWJ",
+    "title": "青囊武境",
+    "logline": "被逐出师门的药童，靠一座随身药境和一手残拳，一步步拿回被夺走的医馆与姓氏。",
+    "genre": ["古武", "逆袭", "医术"],
+    "target_audience": "25-40 岁男性为主，泛人群"
+  },
+  "format": {
+    "orientation": "vertical",
+    "episode_count": 12,
+    "target_duration_sec": 95
+  },
+  "compliance": {
+    "invest_cny": 600000,
+    "ai_generated": true,
+    "special_subject": false,
+    "regions": ["CN"],
+    "class": "II",
+    "license_no": null,
+    "ai_label_required": true
+  },
+  "business": {
+    "model": "IAP",
+    "platform": ["抖音", "微信小程序"],
+    "paywall_episodes": [4, 8],
+    "free_episode_count": 3
+  },
+  "theme": {
+    "question": "一个人被剥夺出身之后，靠什么证明自己是谁？",
+    "argument": "靠他愿意为别人承担的东西，而不是靠血脉或师承。",
+    "counter_argument": "血脉与师承就是唯一的秩序，没有出身的人不配谈资格——这套逻辑在剧中必须真的赢过几次。"
+  },
+  "characters": [
+    {
+      "id": "CHAR-001",
+      "name": "罗海通",
+      "role": "protagonist",
+      "age_range": "25-30",
+      "want": "拿回被夺走的医馆",
+      "need": "承认自己不是父亲的替代品",
+      "flaw": "把求助当成失败",
+      "voice": {
+        "register": "短句、少形容词、被逼急了才说长句",
+        "forbidden": ["撒娇", "书面语", "大段抒情"]
+      },
+      "visual_signature": "右眉旧疤；左手常年缠布；深蓝短打",
+      "arc": [
+        { "ep": 1, "state": "隐忍，靠藏药自保" },
+        { "ep": 5, "state": "第一次当众反击，失去退路" },
+        { "ep": 12, "state": "主动承担医馆，承认自己是自己" }
+      ]
+    },
+    {
+      "id": "CHAR-002",
+      "name": "赵三",
+      "role": "antagonist",
+      "age_range": "35-45",
+      "want": "把医馆并入自己的药行",
+      "need": "被同行承认是医生而不是商人",
+      "flaw": "不能容忍被人看轻",
+      "voice": {
+        "register": "客气话里带刀，越生气越礼貌",
+        "forbidden": ["破口大骂", "自嘲"]
+      },
+      "visual_signature": "总戴半指手套；袖口永远干净",
+      "arc": [
+        { "ep": 1, "state": "占尽上风" },
+        { "ep": 8, "state": "开始怀疑自己的合法性" },
+        { "ep": 12, "state": "被自己的规矩反噬" }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "CHAR-001",
+      "to": "CHAR-002",
+      "type": "夺产者与被夺者",
+      "tension": "罗海通手里有赵三最缺的东西：一张能证明医馆归属的药方"
+    }
+  ],
+  "foreshadowing": [
+    {
+      "id": "FS-001",
+      "plant": { "ep": 1, "scene": "EP01-SC03", "how": "袖口鼓起的形状" },
+      "payoff": { "ep": 9, "scene": "EP09-SC02", "how": "袖子被撕开，药包落地" },
+      "status": "planted"
+    }
+  ],
+  "episodes": [
+    {
+      "id": "EP01",
+      "duration_sec": 95,
+      "hook": {
+        "type": "visual_crisis",
+        "at_sec": 0,
+        "desc": "药柜被两个伙计抬出医馆门槛，罗海通一只手按着门框"
+      },
+      "end_cliff": {
+        "type": "unfinished_action",
+        "desc": "他伸手去接那味药，手停在半空"
+      },
+      "new_info": ["医馆已被过户给赵三", "罗海通手里还留着父亲的药方"],
+      "payoffs": [],
+      "is_paywall": false,
+      "scenes": [
+        {
+          "id": "EP01-SC01",
+          "time": "日",
+          "place": "SCENE-001",
+          "characters": ["CHAR-001", "CHAR-002"],
+          "costume_state": { "CHAR-001": "COST-001-a", "CHAR-002": "COST-002-a" },
+          "props": ["PROP-001"],
+          "purpose": "当众完成医馆的交接，让罗海通失去立足点",
+          "conflict": "罗海通要守，赵三要他亲手把牌匾摘下来",
+          "turn": "罗海通摘了牌匾，但把牌匾背面父亲刻的字拓在了手心",
+          "duration_sec": 55
+        },
+        {
+          "id": "EP01-SC02",
+          "time": "夜",
+          "place": "SCENE-002",
+          "characters": ["CHAR-001"],
+          "costume_state": { "CHAR-001": "COST-001-b" },
+          "props": ["PROP-002"],
+          "purpose": "建立随身药境的规则与代价",
+          "conflict": "他想用药境救自己，但药境只认救别人",
+          "turn": "他决定先救一个陌生人，换取一次进入",
+          "duration_sec": 40
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05",
+    "version": "0.1"
+  }
+}
