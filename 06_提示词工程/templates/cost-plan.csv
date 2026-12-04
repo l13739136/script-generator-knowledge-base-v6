@@ -1,0 +1,3 @@
+episode,block_id,planned_candidates,unit_cost,planned_cost,actual_candidates,actual_cost,variance,note
+EP01,EP01-SC01-B01,3,1.20,3.60,3,3.60,0.00,
+EP01,EP01-SC01-B02,3,1.20,3.60,6,7.20,+100%,手部动作超预算

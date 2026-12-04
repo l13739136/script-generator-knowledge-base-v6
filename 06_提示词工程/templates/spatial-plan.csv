@@ -1,0 +1,3 @@
+location_id,anchor_id,type,relative_to,scale_ref,fixed,occupiable,state_id,approved_ref
+SCENE-001,A-DOOR,entrance,原点右侧0.5m,门高2.1m,true,true,S-01,SCENE-001_环境.png
+SCENE-001,A-COUNTER,fixed_fixture,室内右侧,柜台宽1.8m,true,true,S-01,

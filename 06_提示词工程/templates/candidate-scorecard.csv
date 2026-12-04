@@ -1,0 +1,3 @@
+candidate_id,job_id,story_causality,identity,physics,camera,audio,post_fixable,total,decision,note
+C-0001,J-0001,30,18,18,13,8,4,91,采用,眼神落点略偏但可接受
+C-0002,J-0001,22,15,10,9,6,2,64,弃用,手指穿模且右手连续性断

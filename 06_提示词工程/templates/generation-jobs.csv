@@ -1,0 +1,2 @@
+job_id,block_id,model,entry,duration_sec,resolution,prompt_version,prompt_hash,refs,seed,cost,status,p_level,note
+J-0001,EP01-SC01-B01,Seedance 2.0,首尾帧,5,1080x1920,v3,sha256:xxxx,林砚_三视图.png(面部)/SCENE-001(空间),88421,1.20,成功,通过,首镜可用

@@ -4,12 +4,27 @@
   "title": "分镜提示词源数据",
   "description": "提示词编译器输入契约。一次编写，输出 Seedance / Kling / H3 / Veo / Sora 五种方言。",
   "type": "object",
-  "required": ["project", "style_anchor", "characters", "scenes", "shots"],
+  "required": [
+    "project",
+    "style_anchor",
+    "characters",
+    "scenes",
+    "shots"
+  ],
   "additionalProperties": false,
   "properties": {
-    "project": { "type": "string", "minLength": 1 },
-    "episode": { "type": "string", "pattern": "^EP[0-9]{2,3}$" },
-    "aspect_ratio": { "type": "string", "default": "9:16" },
+    "project": {
+      "type": "string",
+      "minLength": 1
+    },
+    "episode": {
+      "type": "string",
+      "pattern": "^EP[0-9]{2,3}$"
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "default": "9:16"
+    },
     "style_anchor": {
       "type": "string",
       "minLength": 8,
@@ -21,13 +36,30 @@
       "patternProperties": {
         "^CHAR-[0-9]{3}$": {
           "type": "object",
-          "required": ["name", "lock"],
+          "required": [
+            "name",
+            "lock"
+          ],
           "additionalProperties": false,
           "properties": {
-            "name": { "type": "string" },
-            "lock": { "type": "string", "minLength": 10, "description": "固定描述段，逐字复用" },
-            "negative": { "type": "array", "items": { "type": "string" } },
-            "voice": { "type": "string", "description": "音色描述，供音频字段使用" }
+            "name": {
+              "type": "string"
+            },
+            "lock": {
+              "type": "string",
+              "minLength": 10,
+              "description": "固定描述段，逐字复用"
+            },
+            "negative": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "voice": {
+              "type": "string",
+              "description": "音色描述，供音频字段使用"
+            }
           }
         }
       },
@@ -38,12 +70,22 @@
       "patternProperties": {
         "^SCENE-[0-9]{3}$": {
           "type": "object",
-          "required": ["name", "lock"],
+          "required": [
+            "name",
+            "lock"
+          ],
           "additionalProperties": false,
           "properties": {
-            "name": { "type": "string" },
-            "lock": { "type": "string", "description": "空间结构 + 光位 + 色温 + 材质" },
-            "light": { "type": "string" }
+            "name": {
+              "type": "string"
+            },
+            "lock": {
+              "type": "string",
+              "description": "空间结构 + 光位 + 色温 + 材质"
+            },
+            "light": {
+              "type": "string"
+            }
           }
         }
       },
@@ -54,56 +96,221 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["id", "scene", "shot_size", "movement", "duration", "action"],
+        "required": [
+          "id",
+          "scene",
+          "shot_size",
+          "movement",
+          "duration",
+          "action"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "type": "string", "pattern": "^EP[0-9]{2,3}-SC[0-9]{2}-SH[0-9]{2}$" },
-          "scene": { "type": "string", "pattern": "^SCENE-[0-9]{3}$" },
+          "id": {
+            "type": "string",
+            "pattern": "^EP[0-9]{2,3}-SC[0-9]{2}-SH[0-9]{2}$"
+          },
+          "scene": {
+            "type": "string",
+            "pattern": "^SCENE-[0-9]{3}$"
+          },
           "characters": {
             "type": "array",
-            "items": { "type": "string", "pattern": "^CHAR-[0-9]{3}$" }
+            "items": {
+              "type": "string",
+              "pattern": "^CHAR-[0-9]{3}$"
+            }
           },
-          "shot_size": { "type": "string" },
-          "angle": { "type": "string" },
+          "shot_size": {
+            "type": "string"
+          },
+          "angle": {
+            "type": "string"
+          },
           "movement": {
             "type": "string",
             "description": "仅一个主运镜。含两个以上运镜动词将被编译器判为错误。"
           },
-          "duration": { "type": "number", "minimum": 1, "maximum": 30 },
-          "action": { "type": "string", "minLength": 4 },
+          "duration": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "action": {
+            "type": "string",
+            "minLength": 4
+          },
           "dialogue": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["speaker", "line"],
+              "required": [
+                "speaker",
+                "line"
+              ],
               "additionalProperties": false,
               "properties": {
-                "speaker": { "type": "string", "pattern": "^CHAR-[0-9]{3}$" },
-                "line": { "type": "string" },
-                "off_screen": { "type": "boolean", "default": false }
+                "speaker": {
+                  "type": "string",
+                  "pattern": "^CHAR-[0-9]{3}$"
+                },
+                "line": {
+                  "type": "string"
+                },
+                "off_screen": {
+                  "type": "boolean",
+                  "default": false
+                }
               }
             }
           },
-          "sfx": { "type": "string" },
-          "ambient": { "type": "string" },
-          "music": { "type": "string" },
+          "sfx": {
+            "type": "string"
+          },
+          "ambient": {
+            "type": "string"
+          },
+          "music": {
+            "type": "string"
+          },
           "refs": {
             "type": "array",
             "maxItems": 3,
             "items": {
               "type": "object",
-              "required": ["asset", "role"],
+              "required": [
+                "asset",
+                "role"
+              ],
               "additionalProperties": false,
               "properties": {
-                "asset": { "type": "string" },
-                "role": { "type": "string", "description": "采用什么" },
-                "exclude": { "type": "string", "description": "不采用什么" }
+                "asset": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string",
+                  "description": "采用什么"
+                },
+                "exclude": {
+                  "type": "string",
+                  "description": "不采用什么"
+                }
               }
             }
           },
-          "negative": { "type": "array", "items": { "type": "string" } },
-          "seed": { "type": "integer" },
-          "model": { "type": "string" }
+          "negative": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "model": {
+            "type": "string"
+          },
+          "block_id": {
+            "type": "string",
+            "pattern": "^EP[0-9]{2,3}-SC[0-9]{2}-B[0-9]{2}$",
+            "description": "所属生成段"
+          },
+          "entry_state": {
+            "type": "string",
+            "description": "进入状态：位置/姿势/持有/湿度/伤势，画面可验证"
+          },
+          "exit_state": {
+            "type": "string",
+            "description": "退出状态，下一段必须从此接续"
+          },
+          "must_hit": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "string"
+            },
+            "description": "本段必须发生的关键事件"
+          },
+          "allowed_deviation": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "允许的偏差"
+          },
+          "beats": {
+            "type": "array",
+            "minItems": 1,
+            "description": "段内节拍，时间连续",
+            "items": {
+              "type": "object",
+              "required": [
+                "t",
+                "change"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "t": {
+                  "type": "number"
+                },
+                "change": {
+                  "type": "string"
+                },
+                "shot_size": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "physics": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "高风险物理事件合同",
+            "required": [
+              "actor_part",
+              "approach",
+              "contact",
+              "force",
+              "response",
+              "world_motion_vector",
+              "screen_motion_vector",
+              "end_state"
+            ],
+            "properties": {
+              "actor_part": {
+                "type": "string"
+              },
+              "approach": {
+                "type": "string"
+              },
+              "contact": {
+                "type": "string"
+              },
+              "force": {
+                "type": "string"
+              },
+              "response": {
+                "type": "string"
+              },
+              "world_motion_vector": {
+                "type": "string"
+              },
+              "screen_motion_vector": {
+                "type": "string"
+              },
+              "end_state": {
+                "type": "string"
+              }
+            }
+          },
+          "high_risk_physics": {
+            "type": "boolean",
+            "default": false
+          },
+          "text_plate_required": {
+            "type": "boolean",
+            "default": false
+          }
         }
       }
     }

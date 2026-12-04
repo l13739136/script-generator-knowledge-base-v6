@@ -1,0 +1,36 @@
+# 模型卡：每个执行入口一张，超过 14 天未核验视为过期
+model_id: seedance-2-0
+display_name: Seedance 2.0
+entry: 即梦 / 火山方舟
+checked_at: 2026-12-05
+
+limits:
+  duration_sec: [4, 15]
+  aspect_ratio: ["9:16", "16:9", "1:1"]
+  resolution_native: "1080p"
+  resolution_upscaled: ["2K"]
+  images_max: 9
+  videos_max: 3
+  audios_max: 3
+  total_files_max: 12
+  native_audio: true
+
+modes:
+  first_frame: true
+  last_frame: true
+  reference_to_video: true
+  edit_or_extend: true
+  extend_counts_only_new: true
+
+pricing:
+  unit: 按秒
+  currency: CNY
+  note: 有参考视频时消耗更高
+
+known_limits:
+  - 上传素材不接受写实真人脸部
+
+observed:
+  date: 2026-12-05
+  sample: "5s 中近景，一次通过"
+  note: 文档能力与实测分开记，实测不是保证

@@ -195,6 +195,33 @@ def lint(data: dict) -> list:
             if not r.get("exclude"):
                 problems.append(f"{where}: 参考图 {r.get('asset')} 未写明「不采用什么」")
 
+        mh = sh.get("must_hit", []) or []
+        if len(mh) > 3:
+            problems.append(f"{where}: must_hit {len(mh)} 条，超过 3 条模型会丢事件")
+
+        beats = sh.get("beats", []) or []
+        prev = -1.0
+        for b in beats:
+            bt = b.get("t")
+            if bt is None:
+                problems.append(f"{where}: 节拍缺少时间点 t")
+                continue
+            if bt <= prev:
+                problems.append(f"{where}: 节拍时间未递增（{bt} 在 {prev} 之后）")
+            if dur and bt > dur:
+                problems.append(f"{where}: 节拍时间 {bt}s 超出段时长 {dur}s")
+            prev = bt
+
+        ph = sh.get("physics") or {}
+        if ph:
+            missing = [k for k in ("actor_part","approach","contact","force","response","world_motion_vector","screen_motion_vector","end_state") if not ph.get(k)]
+            if missing:
+                problems.append(f"{where}: 物理合同缺 {', '.join(missing)}")
+        if sh.get("high_risk_physics") and sh.get("duration", 0) > 8:
+            problems.append(f"{where}: 高风险物理链建议 ≤8s，当前 {sh['duration']}s")
+        if sh.get("high_risk_physics") and not ph:
+            problems.append(f"{where}: 标记为高风险物理但未写 physics 合同")
+
         neg = sh.get("negative", []) or []
         if len(neg) > 6:
             problems.append(f"{where}: 负向词 {len(neg)} 条，超过 6 条会削弱主指令")
@@ -227,6 +254,13 @@ def _neg_text(sh: dict, chars: dict) -> str:
         items += chars.get(cid, {}).get("negative") or []
     items = list(dict.fromkeys(items)) or DEFAULT_NEGATIVE
     return "、".join(items)
+
+
+def _must_hit_text(sh: dict) -> str:
+    items = sh.get("must_hit") or []
+    if not items:
+        return ""
+    return "必须发生：" + "；".join(items) + "。"
 
 
 def _ref_text(sh: dict, style: str) -> str:
@@ -273,6 +307,8 @@ def to_seedance(data: dict, sh: dict) -> str:
     for name, line, off in _dialogue_pairs(sh, chars):
         tag = "画外音" if off else "说"
         lines.append(f"{name}{tag}：“{line}”")
+    if _must_hit_text(sh):
+        lines.append(_must_hit_text(sh))
     lines.append(f"约束：{_neg_text(sh, chars)}。")
     return "\n".join(lines)
 
@@ -289,6 +325,8 @@ def to_kling(data: dict, sh: dict) -> str:
     out.append(f"[事件序列]\n0–{dur}s：{sh['shot_size']}，{_char_text(sh, chars)}。{sh['action']}。镜头{sh['movement']}。")
     for name, line, _ in _dialogue_pairs(sh, chars):
         out.append(f"对白：{name}：“{line}”")
+    if _must_hit_text(sh):
+        out.append(_must_hit_text(sh))
     out.append(f"[约束] {_neg_text(sh, chars)}。")
     return "\n".join(out)
 
@@ -334,6 +372,8 @@ def to_veo(data: dict, sh: dict) -> str:
         audio.append(f"Dialogue: {name}: {line}")
     if audio:
         out.append("Audio: " + " ".join(audio))
+    if _must_hit_text(sh):
+        out.append("Must hit: " + " ".join(sh["must_hit"]))
     out.append(f"Negative: {_neg_text(sh, chars)}.")
     return "\n".join(out)
 

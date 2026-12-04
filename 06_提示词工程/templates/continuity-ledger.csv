@@ -1,0 +1,3 @@
+scene_id,block_id,character_id,wardrobe,wetness,injury,prop_held,prop_state,facing,time_of_day,change_reason
+SCENE-001,B01,CHAR-001,深灰风衣,左肩湿透,右眉骨旧疤,湿收据,揉皱,朝街,夜,雨淋
+SCENE-002,B02,CHAR-001,深灰风衣,滴水,右眉骨旧疤,,已塞进内袋,朝店内,夜,进入室内
